@@ -8,7 +8,7 @@ import java.util.List;
 import static com.witcher.PasswordValidator.validatePassword;
 import static com.witcher.ValidationResult.SMALL_LENGTH;
 import static com.witcher.ValidationResult.SUCCESS;
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class PasswordValidatorTest {
 
@@ -16,14 +16,14 @@ class PasswordValidatorTest {
     @MethodSource("provideValidatePasswords")
     void mustSuccessValidateTest(String password) {
         var result = validatePassword(password);
-        assertThat(result).isEqualTo(SUCCESS);
+        assertEquals(SUCCESS, result);
     }
 
     @ParameterizedTest
     @MethodSource("provideSmallLengthPasswords")
     void mustFailedWhenSmallLengthTest(String password) {
         var result = validatePassword(password);
-        assertThat(result).isEqualTo(SMALL_LENGTH);
+        assertEquals(SMALL_LENGTH, result);
     }
 
     static List<String> provideValidatePasswords() {
