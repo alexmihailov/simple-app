@@ -1,9 +1,14 @@
 plugins {
     id("java")
+    application
 }
 
 group = "com.witcher"
 version = "1.0-SNAPSHOT"
+
+application {
+    mainClass.set("com.witcher.Main")
+}
 
 repositories {
     mavenCentral()
