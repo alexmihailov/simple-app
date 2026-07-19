@@ -7,6 +7,9 @@ public class Main {
             throw new IllegalArgumentException("Необходимо указать окружение!");
         }
         var deployEnv = args[0];
+        if (deployEnv.equalsIgnoreCase("prod")) {
+            throw new IllegalStateException("QA не должны ставить сборки в PROD!");
+        }
         System.out.printf("Произвожу деплой на стенд %s", deployEnv);
     }
 }
